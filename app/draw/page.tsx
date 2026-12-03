@@ -50,7 +50,7 @@ export default function DrawPage() {
     currentSetpoints.forEach((sp, index) => {
       const existingPoint = setpointMeshes.get(index);
       if (existingPoint) {
-        existingPoint.position.set(sp.north_m, sp.east_m, -sp.down_m);
+        existingPoint.position.set(sp.east_m, sp.north_m, -sp.down_m);
         existingPoint.userData = { kind: "setpoint", index, x: sp.north_m, y: sp.east_m, z: sp.down_m };
       } else if (pointGeometry && pointMaterial && scene) {
         const newPoint = new THREE.Mesh(pointGeometry, pointMaterial);
@@ -63,7 +63,7 @@ export default function DrawPage() {
 
       const existingLabel = setpointLabels.get(index);
       if (existingLabel) {
-        existingLabel.position.set(sp.north_m, sp.east_m, -sp.down_m + 0.35);
+        existingLabel.position.set(sp.east_m, sp.north_m, -sp.down_m + 0.35);
         existingLabel.userData = { kind: "setpoint", index, x: sp.north_m, y: sp.east_m, z: sp.down_m };
       } else if (scene) {
         const newLabel = createNumberLabelSprite(String(index + 1));
@@ -227,13 +227,13 @@ export default function DrawPage() {
 
         currentSetpoints.forEach((setpoint, index) => {
           const point = new THREE.Mesh(pointGeometry, pointMaterial);
-          point.position.set(setpoint.north_m, setpoint.east_m, -setpoint.down_m);
+          point.position.set(setpoint.east_m, setpoint.north_m, -setpoint.down_m);
           point.userData = { kind: "setpoint", index, x: setpoint.north_m, y: setpoint.east_m, z: setpoint.down_m };
           scene.add(point);
           setpointPickablesRef.current.push(point);
           setpointMeshMapRef.current.set(index, point);
           const label = createNumberLabelSprite(String(index + 1));
-          label.position.set(setpoint.north_m, setpoint.east_m, -setpoint.down_m + 0.35);
+          label.position.set(setpoint.east_m, setpoint.north_m, -setpoint.down_m + 0.35);
           label.userData = { kind: "setpoint", index, x: setpoint.north_m, y: setpoint.east_m, z: setpoint.down_m };
           scene.add(label);
           setpointPickablesRef.current.push(label);
